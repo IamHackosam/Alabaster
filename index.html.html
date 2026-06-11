@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Story Still Matters — Next Chapter Writers Community | Alabaster Box Media Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ALABASTER BOX MEDIA — "THE INVITATION"
+   Design tokens drawn from the brand's site:
+   warm beige bands · olive-gold serif caps · overlap labels
+   ============================================================ */
+:root{
+  --parchment:   #FDFBF5;   /* page background — warm white     */
+  --beige:       #E3D4B4;   /* signature band color             */
+  --beige-deep:  #D7C49E;   /* band edge / hover                */
+  --olive-gold:  #97834F;   /* brand accent — headings, rules   */
+  --gold-bright: #B89A5A;   /* CTA / highlights                 */
+  --ink:         #241B10;   /* warm near-black body text        */
+  --ink-soft:    #4E4536;   /* secondary text                   */
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Lora', Georgia, serif;
+
+  --measure: 41rem;                       /* reading column     */
+  --space-band: clamp(4rem, 9vw, 7.5rem); /* big section air    */
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+html{ scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *, *::before, *::after{ animation:none !important; transition:none !important; }
+}
+
+body{
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.1875rem);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+img{ max-width:100%; display:block; }
+
+a{ color: var(--olive-gold); }
+a:focus-visible,
+button:focus-visible{
+  outline: 2px solid var(--olive-gold);
+  outline-offset: 4px;
+}
+
+/* ---------- shared atoms ---------- */
+.eyebrow{
+  font-family: var(--font-display);
+  font-size: clamp(0.7rem, 0.62rem + 0.3vw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--olive-gold);
+}
+.rule-diamond{
+  display:flex; align-items:center; justify-content:center;
+  gap: 1.1rem;
+  margin: clamp(2.5rem, 6vw, 4rem) auto;
+  width: min(16rem, 60%);
+  color: var(--olive-gold);
+}
+.rule-diamond::before,
+.rule-diamond::after{
+  content:""; flex:1; height:1px;
+  background: currentColor; opacity:.45;
+}
+.rule-diamond span{
+  font-size: .75rem;
+  transform: rotate(45deg);
+  line-height: 1;
+}
+
+/* ============================================================
+   MASTHEAD
+   ============================================================ */
+.masthead{
+  text-align:center;
+  padding: clamp(1.75rem, 4vw, 2.75rem) 1.5rem clamp(1.5rem, 3vw, 2.25rem);
+}
+.masthead .wordmark{
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(0.95rem, 0.8rem + 0.6vw, 1.25rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.masthead .wordmark em{
+  font-style: normal;
+  color: var(--olive-gold);
+}
+.masthead .tagline{
+  margin-top:.55rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(.85rem, .78rem + .25vw, .95rem);
+  color: var(--ink-soft);
+  letter-spacing: .04em;
+}
+
+/* ============================================================
+   HERO — beige band with overlapping label (brand signature)
+   ============================================================ */
+.hero{
+  background: linear-gradient(180deg, var(--beige) 0%, var(--beige-deep) 100%);
+  text-align:center;
+  padding: var(--space-band) 1.5rem calc(var(--space-band) + 2.5rem);
+  position:relative;
+}
+.hero .eyebrow{ display:block; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.hero h1{
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 1.2rem + 4.2vw, 4.25rem);
+  line-height: 1.14;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  max-width: 21ch;
+  margin: 0 auto;
+}
+.hero h1 .gold{
+  display:block;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--olive-gold);
+  margin-top: .35rem;
+}
+.hero .launch{
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(.78rem, .7rem + .3vw, .9rem);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+/* the overlap label — lifted straight from the brand's site */
+.hero .overlap-label{
+  position:absolute;
+  left:50%;
+  bottom:0;
+  transform: translate(-50%, 50%);
+  background: var(--parchment);
+  padding: .9rem clamp(1.5rem, 5vw, 3rem);
+  font-family: var(--font-display);
+  font-size: clamp(.95rem, .85rem + .45vw, 1.3rem);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--olive-gold);
+  white-space: nowrap;
+  box-shadow: 0 1px 0 var(--beige-deep) inset;
+}
+
+/* gentle entrance, hero only */
+@media (prefers-reduced-motion: no-preference){
+  .hero .eyebrow, .hero h1, .hero .launch{
+    animation: rise .9s ease both;
+  }
+  .hero h1{ animation-delay:.12s; }
+  .hero .launch{ animation-delay:.24s; }
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(14px); }
+    to  { opacity:1; transform: translateY(0); }
+  }
+}
+
+/* ============================================================
+   LETTER BODY — set like a book chapter
+   ============================================================ */
+.letter{
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: calc(var(--space-band) + 1.5rem) 1.5rem 0;
+}
+.letter .salutation{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem);
+  color: var(--ink-soft);
+  margin-bottom: 2rem;
+}
+.letter p{ margin-bottom: 1.5rem; }
+.letter p.question{
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.05rem + .8vw, 1.65rem);
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* illuminated drop cap — the literary signature */
+.dropcap::first-letter{
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 4.1em;
+  line-height: .82;
+  float: left;
+  padding: .07em .12em 0 0;
+  color: var(--olive-gold);
+}
+
+.letter .emphasis{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.08em;
+  color: var(--olive-gold);
+}
+
+/* signature block */
+.signers{
+  display:flex;
+  flex-wrap:wrap;
+  gap: 2rem 3.5rem;
+  margin: 2.75rem 0 0;
+}
+.signers .signer{ flex:1 1 14rem; }
+.signers .name{
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.signers .role{
+  margin-top:.35rem;
+  font-size: .92rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.signers .role b{
+  color: var(--olive-gold);
+  font-weight: 500;
+}
+
+/* ============================================================
+   PULL QUOTE — beige band interlude
+   ============================================================ */
+.pullquote{
+  margin-top: var(--space-band);
+  background: var(--beige);
+  padding: var(--space-band) 1.5rem;
+  text-align:center;
+}
+.pullquote blockquote{
+  max-width: 46rem;
+  margin: 0 auto;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.35rem);
+  line-height: 1.4;
+  color: var(--ink);
+}
+.pullquote blockquote strong{
+  font-weight: 500;
+  color: var(--olive-gold);
+}
+.pullquote .attribution{
+  margin-top: 1.75rem;
+  font-family: var(--font-display);
+  font-size: .8rem;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   WHAT'S INSIDE — the community
+   ============================================================ */
+.inside{
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: var(--space-band) 1.5rem 0;
+  text-align:center;
+}
+.inside h2{
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 1.3rem + 1.8vw, 2.7rem);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--olive-gold);
+}
+.inside .lede{
+  max-width: var(--measure);
+  margin: 1.5rem auto 0;
+  color: var(--ink-soft);
+}
+.inside-grid{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  text-align:center;
+}
+.inside-grid .item{
+  padding: clamp(1.5rem, 3vw, 2.25rem) 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--beige-deep) 70%, transparent);
+  background: color-mix(in srgb, var(--beige) 18%, var(--parchment));
+}
+.inside-grid .glyph{
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--olive-gold);
+}
+.inside-grid h3{
+  margin-top: .9rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.06rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.inside-grid p{
+  margin-top: .75rem;
+  font-size: .95rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   FOUNDING MEMBER OFFER — framed card with overlap label
+   ============================================================ */
+.offer{
+  max-width: 56rem;
+  margin: var(--space-band) auto 0;
+  padding: 0 1.5rem;
+}
+.offer .card{
+  position:relative;
+  background: var(--beige);
+  border: 1px solid var(--beige-deep);
+  text-align:center;
+  padding: calc(var(--space-band) * .8) clamp(1.5rem, 5vw, 4rem);
+}
+.offer .card::before{
+  content:"";
+  position:absolute; inset: .85rem;
+  border: 1px solid color-mix(in srgb, var(--olive-gold) 45%, transparent);
+  pointer-events:none;
+}
+.offer .overlap-label{
+  position:absolute;
+  top:0; left:50%;
+  transform: translate(-50%, -50%);
+  background: var(--parchment);
+  padding: .65rem clamp(1.25rem, 4vw, 2.5rem);
+  font-family: var(--font-display);
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  font-size: clamp(.75rem, .68rem + .3vw, .9rem);
+  color: var(--olive-gold);
+  white-space: nowrap;
+}
+.offer h2{
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.6rem);
+  line-height: 1.25;
+  color: var(--ink);
+  max-width: 22ch;
+  margin: 0 auto;
+}
+.offer .date{
+  margin-top: 1.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(.8rem, .72rem + .3vw, .92rem);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.offer .perks{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap: 1rem 3rem;
+  margin-top: 2.1rem;
+}
+.offer .perk{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.05rem, .95rem + .4vw, 1.25rem);
+  color: var(--olive-gold);
+}
+.offer .note{
+  max-width: 36rem;
+  margin: 1.9rem auto 0;
+  font-size: .98rem;
+  color: var(--ink-soft);
+}
+
+/* CTA */
+.cta{
+  text-align:center;
+  margin-top: clamp(2.25rem, 5vw, 3.25rem);
+}
+.cta a{
+  display:inline-block;
+  font-family: var(--font-display);
+  font-size: clamp(.85rem, .78rem + .3vw, 1rem);
+  font-weight: 500;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  text-decoration:none;
+  color: var(--parchment);
+  background: var(--olive-gold);
+  padding: 1.15rem clamp(1.75rem, 5vw, 3.25rem);
+  transition: background .25s ease, transform .25s ease;
+}
+.cta a:hover{
+  background: var(--gold-bright);
+  transform: translateY(-2px);
+}
+.cta .whisper{
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: .95rem;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   CLOSING LINE + FOOTER
+   ============================================================ */
+.closing{
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space-band) 1.5rem;
+  text-align:center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 1rem + .9vw, 1.6rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.closing .gold{ color: var(--olive-gold); }
+
+footer{
+  background: var(--beige);
+  text-align:center;
+  padding: clamp(2.5rem, 6vw, 4rem) 1.5rem;
+}
+footer .wordmark{
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  font-size: .95rem;
+  color: var(--ink);
+}
+footer .fine{
+  margin-top: 1rem;
+  font-size: .85rem;
+  color: var(--ink-soft);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ------------------------------------------------------------
+   Mobile-first; fluid type via clamp() does most of the work.
+   ============================================================ */
+
+/* Tablet ≥ 640px : nothing structural needed; grid below holds */
+@media (max-width: 899px){
+  .inside-grid{ grid-template-columns: repeat(2, 1fr); }
+  .inside-grid .item:last-child{ grid-column: 1 / -1; }
+}
+
+/* Mobile ≤ 599px */
+@media (max-width: 599px){
+  .inside-grid{ grid-template-columns: 1fr; }
+  .inside-grid .item:last-child{ grid-column: auto; }
+  .hero .overlap-label{ white-space: normal; width: max-content; max-width: 88vw; }
+  .offer .overlap-label{ white-space: normal; width: max-content; max-width: 80vw; }
+  .signers{ gap: 1.75rem; }
+}
+
+/* Large desktop ≥ 1440px : let the band breathe a little more */
+@media (min-width: 1440px){
+  :root{ --space-band: 8.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ MASTHEAD ══════════════ -->
+<header class="masthead">
+  <div class="wordmark">Alabaster <em>Box</em> Media Group</div>
+  <div class="tagline">Pouring out stories worth telling</div>
+</header>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <span class="eyebrow">The Invitation</span>
+  <h1>
+    Your Story Still Matters
+    <span class="gold">— and it&rsquo;s time to write it.</span>
+  </h1>
+  <p class="launch">Launching July 1, 2026</p>
+  <div class="overlap-label">Next Chapter Writers Community</div>
+</section>
+
+<!-- ══════════════ THE LETTER ══════════════ -->
+<main>
+  <article class="letter">
+    <p class="salutation">Hello Friend,</p>
+
+    <p class="question dropcap">Let me ask you a question. How long have you been
+    thinking about writing your book?</p>
+
+    <p>For some people, it&rsquo;s been a few months. For others, it&rsquo;s been
+    years. And for many aspiring authors, the dream has quietly traveled with
+    them for decades.</p>
+
+    <p>Perhaps your manuscript is sitting in a desk drawer. Maybe it&rsquo;s stored
+    in a computer folder with a title you haven&rsquo;t opened in months. Or perhaps
+    the book exists only in your heart, waiting for the right moment to emerge.</p>
+
+    <p>If any of that sounds familiar, <span class="emphasis">you are not
+    alone.</span></p>
+
+    <div class="rule-diamond" role="presentation"><span>◆</span></div>
+
+    <p>I&rsquo;m Melanie Houston, literary coach, award-winning publisher, and owner
+    of Alabaster Box Media Group. For more than 30 years, I&rsquo;ve had the
+    privilege of helping writers, entrepreneurs, ministry leaders, and everyday
+    people bring their stories and expertise into the world.</p>
+
+    <p>Alongside my friend and colleague, Ella Coleman, publisher of
+    <em>Purpose Magazine</em> and an accomplished print and media journalist,
+    I&rsquo;ve seen something remarkable:</p>
+
+    <div class="signers">
+      <div class="signer">
+        <div class="name">Melanie Houston</div>
+        <div class="role">Literary Coach &amp; Award-Winning Publisher<br>
+        <b>Alabaster Box Media Group</b></div>
+      </div>
+      <div class="signer">
+        <div class="name">Ella Coleman</div>
+        <div class="role">Print &amp; Media Journalist<br>
+        Publisher, <b>Purpose Magazine</b></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ══════════════ PULL QUOTE ══════════════ -->
+  <section class="pullquote">
+    <blockquote>
+      Most people do not fail to write a book because they lack talent.
+      They stop because they lack <strong>support, accountability, and
+      encouragement</strong> — and often, they simply don&rsquo;t know what
+      to do next.
+    </blockquote>
+    <p class="attribution">Why we created the Next Chapter Writers Community</p>
+  </section>
+
+  <!-- ══════════════ WHAT'S INSIDE ══════════════ -->
+  <section class="inside">
+    <h2>More Than a Writing Group</h2>
+    <p class="lede">This is a community for people who are serious about finally
+    finishing what they started. Inside, you&rsquo;ll find fellow writers who
+    understand the emotional journey of bringing a book to life &mdash; and
+    you&rsquo;ll discover that you don&rsquo;t have to carry the dream alone.</p>
+
+    <div class="inside-grid">
+      <div class="item">
+        <div class="glyph">◆</div>
+        <h3>Encouragement</h3>
+        <p>A circle of writers who believe in your book on the days you don&rsquo;t.</p>
+      </div>
+      <div class="item">
+        <div class="glyph">◆</div>
+        <h3>Accountability</h3>
+        <p>Gentle structure and check-ins that keep your manuscript moving forward.</p>
+      </div>
+      <div class="item">
+        <div class="glyph">◆</div>
+        <h3>Coaching</h3>
+        <p>Guidance from publishing professionals with 30+ years of experience.</p>
+      </div>
+      <div class="item">
+        <div class="glyph">◆</div>
+        <h3>Writing Prompts</h3>
+        <p>Fresh sparks for the weeks when the blank page feels heaviest.</p>
+      </div>
+      <div class="item">
+        <div class="glyph">◆</div>
+        <h3>Community Discussions</h3>
+        <p>Honest conversations with people walking the same road you are.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ FOUNDING MEMBER OFFER ══════════════ -->
+  <section class="offer">
+    <div class="card">
+      <div class="overlap-label">Founding Members</div>
+      <h2>Join in the first 30 days and help shape the community.</h2>
+      <p class="date">We officially launch July 1, 2026</p>
+      <div class="perks">
+        <span class="perk">One free month</span>
+        <span class="perk">Founding Member designation</span>
+      </div>
+      <p class="note">Founding Members won&rsquo;t just join the community —
+      they&rsquo;ll help shape it. And honestly? You don&rsquo;t need a finished
+      manuscript to call yourself a writer.</p>
+    </div>
+
+    <div class="cta">
+      <a href="#join">Become a Founding Member</a>
+      <p class="whisper">Join the Next Chapter Writers Community today.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════ CLOSING LINE ══════════════ -->
+  <p class="closing">Sometimes the next chapter begins the moment you decide
+  <span class="gold">to stop waiting.</span></p>
+</main>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="wordmark">Alabaster Box Media Group</div>
+  <p class="fine">Publishing &nbsp;·&nbsp; Grant Writing &nbsp;·&nbsp; Literary Coaching<br>
+  &copy; 2026 Alabaster Box Media Group. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
